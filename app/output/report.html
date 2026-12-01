@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access estate review</title><style>
+:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#142033;--muted:#5a6678;--line:#dde2ea;--head:#142033;--headink:#f3f5f8;
+--retire:#6b7686;--move:#2563c9;--rebuild:#c25e00;--replace:#0f7c70;--review:#6f45c9;--manual:#b3361f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1622;--panel:#172131;--ink:#e8edf4;--muted:#9aa7b8;--line:#2a3648;
+--head:#0b111b;--headink:#e8edf4;--retire:#97a2b2;--move:#6b9cf0;--rebuild:#f0a050;--replace:#3cc0ae;--review:#a688ee;
+--manual:#ee7a63;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:var(--head);color:var(--headink);padding:32px 40px 28px}
+header h1{margin:0 0 4px;font-size:28px;font-weight:650;letter-spacing:-.01em}
+header p{margin:0;color:#aab6c8;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:28px 40px 64px}
+.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:4px 0 12px}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:650;font-size:15px;min-width:36px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:28px;color:var(--muted);font-size:14px}
+.legend b{color:var(--ink);font-weight:650}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+h2{font-size:19px;margin:32px 0 10px;font-weight:650}
+.agency{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details{border-top:1px solid var(--line)}details:first-of-type{border-top:0}
+summary{display:grid;grid-template-columns:minmax(220px,1.6fr) 150px 70px 90px 1fr;gap:14px;align-items:center;
+padding:14px 18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--move);outline-offset:-2px}
+.name{font-weight:600;word-break:break-word}.name small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:650;color:#fff;white-space:nowrap}
+.num{color:var(--muted);font-size:14px}.num b{color:var(--ink);font-weight:600}
+select{font:inherit;font-size:14px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:220px}
+.body{padding:4px 18px 20px 18px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.body h3{font-size:14px;margin:12px 0 6px;color:var(--muted);font-weight:600}
+.body ul{margin:0;padding-left:20px}.body li{margin:3px 0}
+table.score{border-collapse:collapse;width:100%;font-size:14px}
+table.score td{padding:4px 0;border-bottom:1px solid var(--line)}table.score td:last-child{text-align:right;font-weight:600}
+.facts{font-size:14px;color:var(--muted)}.facts b{color:var(--ink);font-weight:600}
+.tools{display:flex;gap:12px;align-items:center;margin:24px 0 0}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:2px solid var(--move);outline-offset:2px}
+.note{color:var(--muted);font-size:14px}
+@media (max-width:820px){main,header{padding-left:18px;padding-right:18px}
+summary{grid-template-columns:1fr auto}summary .num,summary select{grid-column:1/-1}.body{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Access estate review: 14 databases scanned</h1>
+<p>Generated November 30, 2026 19:04 UTC. Recommendations are a starting point; each agency owner confirms or changes them.</p></header>
+<main>
+<div class="bar" role="img" aria-label="Retire: 1, Move data: 6, Rebuild: 4, Replace: 1, Human review: 1, Manual review: 1"><span style="background:var(--retire);flex:1" title="Retire: 1">1</span><span style="background:var(--move);flex:6" title="Move data: 6">6</span><span style="background:var(--rebuild);flex:4" title="Rebuild: 4">4</span><span style="background:var(--replace);flex:1" title="Replace: 1">1</span><span style="background:var(--review);flex:1" title="Human review: 1">1</span><span style="background:var(--manual);flex:1" title="Manual review: 1">1</span></div>
+<div class="legend"><div><span class="dot" style="background:var(--retire)"></span><b>Retire</b> 1</div><div><span class="dot" style="background:var(--move)"></span><b>Move data</b> 6</div><div><span class="dot" style="background:var(--rebuild)"></span><b>Rebuild</b> 4</div><div><span class="dot" style="background:var(--replace)"></span><b>Replace</b> 1</div><div><span class="dot" style="background:var(--review)"></span><b>Human review</b> 1</div><div><span class="dot" style="background:var(--manual)"></span><b>Manual review</b> 1</div></div>
+<h2>DHS</h2><div class="agency">
+<details>
+  <summary>
+    <div class="name">Copy of Grants_Tracker.accdb<small>agency_dhs/old_backups/Copy of Grants_Tracker.accdb</small></div>
+    <div><span class="pill" style="background:var(--retire)">Retire</span></div>
+    <div class="num"><b>4</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_dhs/old_backups/Copy of Grants_Tracker.accdb" data-rec="Retire" aria-label="Owner decision for Copy of Grants_Tracker.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Retire">Confirm: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Archive the original and a Parquet copy of every table to Amazon S3 with Object Lock; query with Amazon Athena when needed.</p>
+      <h3>Why</h3><ul><li>7 local tables (+1 pts).</li><li>5 relationships (+1 pts).</li><li>2 migration issues (+2 pts).</li><li>Exact duplicate (SHA-256) of agency_dhs/Grants_Tracker.accdb.</li></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>7</b> tables, <b>6,580</b> rows<br>No VBA code<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>1,008 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>Tables</td><td>+1</td></tr><tr><td>Relationships</td><td>+1</td></tr><tr><td>Migration issues</td><td>+2</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Grants_Tracker.accdb<small>agency_dhs/Grants_Tracker.accdb</small></div>
+    <div><span class="pill" style="background:var(--rebuild)">Rebuild</span></div>
+    <div class="num"><b>23</b> score</div>
+    <div class="num"><b>37</b> users</div>
+    <div><select data-path="agency_dhs/Grants_Tracker.accdb" data-rec="Rebuild" aria-label="Owner decision for Grants_Tracker.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Rebuild">Confirm: Rebuild</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Rebuild as a cloud-native web app (Amplify, API Gateway, Lambda, Aurora PostgreSQL); start from the VBA analysis below.</p>
+      <h3>Why</h3><ul><li>262 lines of VBA (+2 pts).</li><li>~150 lines hold business logic (+5 pts).</li><li>External calls: Database writes (DML), File import and export, Office automation (Excel, Outlook, Word), Windows API calls (+8 pts).</li><li>37 users in 90 days (+2 pts).</li><li>Used by domains outside dhs: osdh (+1 pts).</li><li>7 local tables (+1 pts).</li><li>5 relationships (+1 pts).</li><li>2 migration issues (+2 pts).</li><li>9 query-embedded business rule pattern(s) (+1 pts).</li></ul>
+      <h3>What the code does</h3><p>5 modules, 262 lines of code. 1 form module(s). About 150 lines hold business logic (ProratedAward, BuildDisbursementSchedule, GetRuleThreshold, IsIncomeEligible...). About 103 lines handle forms and navigation. 9 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); File import and export; Office automation (Excel, Outlook, Word); Windows API calls. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML). Policy/threshold keywords: award, grant, limit, score, threshold.</p><p><b>150</b> business-rule lines; <b>0</b> macros; <b>1</b> forms; <b>0</b> reports; <b>9</b> query rule hits.</p><p class='note'>External calls: Database writes (DML), File import and export, Office automation (Excel, Outlook, Word), Windows API calls. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Form_frmApplications</b> (form): 37 lines, 0 business-rule lines, 7 procedures</li><li><b>modAwardCalc</b> (standard): 64 lines, 37 business-rule lines, 5 procedures; rules: ProratedAward, BuildDisbursementSchedule</li><li><b>modEligibility</b> (standard): 105 lines, 91 business-rule lines, 10 procedures; rules: GetRuleThreshold, IsIncomeEligible, MeetsLocalMatch, IsDisasterCounty, ScoreApplication, IsRuralCounty, RecalculateAllScores</li><li><b>modReports</b> (standard): 39 lines, 22 business-rule lines, 3 procedures; rules: EmailReport, ExportTreasuryFile</li><li><b>modUtility</b> (standard): 17 lines, 0 business-rule lines, 2 procedures</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>7</b> tables, <b>6,580</b> rows<br><b>262</b> lines of VBA (High complexity)<br>Last activity <b>2026-11-30</b>, <b>37</b> users in 90 days<br>1,008 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+2</td></tr><tr><td>Business rules in code</td><td>+5</td></tr><tr><td>Calls outside Access</td><td>+8</td></tr><tr><td>Users (90 days)</td><td>+2</td></tr><tr><td>Used across agencies</td><td>+1</td></tr><tr><td>Tables</td><td>+1</td></tr><tr><td>Relationships</td><td>+1</td></tr><tr><td>Migration issues</td><td>+2</td></tr><tr><td>Query-embedded business rules</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Payroll_Adjustments_PROTECTED.accdb<small>agency_dhs/Payroll_Adjustments_PROTECTED.accdb</small></div>
+    <div><span class="pill" style="background:var(--manual)">Manual review</span></div>
+    <div class="num"></div>
+    <div class="num"><b>2</b> users</div>
+    <div><select data-path="agency_dhs/Payroll_Adjustments_PROTECTED.accdb" data-rec="Manual review" aria-label="Owner decision for Payroll_Adjustments_PROTECTED.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Manual review">Confirm: Manual review</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Open the file by hand with the owner, then classify it.</p>
+      <h3>Why</h3><ul><li>File is not readable (category: unsupported).</li><li>Reader message: IOException: Unsupported version: 105</li></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts">Last activity <b>2026-11-30</b>, <b>2</b> users in 90 days<br>8 KB, role: standalone</div>
+      
+    </div>
+  </div>
+</details></div><h2>ODOT</h2><div class="agency">
+<details>
+  <summary>
+    <div class="name">Fleet_Maintenance.accdb<small>agency_odot/Fleet_Maintenance.accdb</small></div>
+    <div><span class="pill" style="background:var(--rebuild)">Rebuild</span></div>
+    <div class="num"><b>9</b> score</div>
+    <div class="num"><b>9</b> users</div>
+    <div><select data-path="agency_odot/Fleet_Maintenance.accdb" data-rec="Rebuild" aria-label="Owner decision for Fleet_Maintenance.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Rebuild">Confirm: Rebuild</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Rebuild as a cloud-native web app (Amplify, API Gateway, Lambda, Aurora PostgreSQL); start from the VBA analysis below.</p>
+      <h3>Why</h3><ul><li>79 lines of VBA (+1 pts).</li><li>~53 lines hold business logic (+3 pts).</li><li>External calls: Database writes (DML), File import and export (+4 pts).</li><li>8 query-embedded business rule pattern(s) (+1 pts).</li></ul>
+      <h3>What the code does</h3><p>2 modules, 79 lines of code. 1 form module(s). About 53 lines hold business logic (ServiceIntervalMiles, IsServiceDue, ReplacementCandidate, BuildServiceDueList). About 26 lines handle forms and navigation. 8 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); File import and export. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML).</p><p><b>53</b> business-rule lines; <b>0</b> macros; <b>1</b> forms; <b>0</b> reports; <b>8</b> query rule hits.</p><p class='note'>External calls: Database writes (DML), File import and export. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Form_frmVehicles</b> (form): 15 lines, 0 business-rule lines, 4 procedures</li><li><b>modServiceDue</b> (standard): 64 lines, 53 business-rule lines, 5 procedures; rules: ServiceIntervalMiles, IsServiceDue, ReplacementCandidate, BuildServiceDueList</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>3</b> tables, <b>3,840</b> rows<br><b>79</b> lines of VBA (High complexity)<br>Last activity <b>2026-11-30</b>, <b>9</b> users in 90 days<br>672 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+1</td></tr><tr><td>Business rules in code</td><td>+3</td></tr><tr><td>Calls outside Access</td><td>+4</td></tr><tr><td>Query-embedded business rules</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Online_Shop.accdb<small>agency_odot/Online_Shop.accdb</small></div>
+    <div><span class="pill" style="background:var(--rebuild)">Rebuild</span></div>
+    <div class="num"><b>15</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_odot/Online_Shop.accdb" data-rec="Rebuild" aria-label="Owner decision for Online_Shop.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Rebuild">Confirm: Rebuild</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Rebuild as a cloud-native web app (Amplify, API Gateway, Lambda, Aurora PostgreSQL); start from the VBA analysis below.</p>
+      <h3>Why</h3><ul><li>403 lines of VBA (+2 pts).</li><li>~78 lines hold business logic (+3 pts).</li><li>External calls: Database writes (DML) (+2 pts).</li><li>15 local tables (+2 pts).</li><li>8 relationships (+1 pts).</li><li>3 migration issues (+3 pts).</li><li>9 form module(s) (+2 pts).</li></ul>
+      <h3>What the code does</h3><p>9 modules, 403 lines of code. 9 form module(s). About 78 lines hold business logic (RandomDate, RandomPESEL, AddRandomOrders). About 325 lines handle forms and navigation. Reaches outside Access: Database writes (DML). Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML). Policy/threshold keywords: rate.</p><p><b>78</b> business-rule lines; <b>0</b> macros; <b>9</b> forms; <b>0</b> reports; <b>0</b> query rule hits.</p><p class='note'>External calls: Database writes (DML). Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Form_BazaDanych</b> (form): 4 lines, 0 business-rule lines, 1 procedures</li><li><b>Form_Formularze</b> (form): 4 lines, 0 business-rule lines, 1 procedures</li><li><b>Form_Generator</b> (form): 253 lines, 78 business-rule lines, 12 procedures; rules: RandomDate, RandomPESEL, AddRandomOrders</li><li><b>Form_Klienci</b> (form): 6 lines, 0 business-rule lines, 1 procedures</li><li><b>Form_Magazyn</b> (form): 44 lines, 0 business-rule lines, 4 procedures</li><li><b>Form_Menu</b> (form): 4 lines, 0 business-rule lines, 1 procedures</li><li><b>Form_Narzędzia</b> (form): 35 lines, 0 business-rule lines, 4 procedures</li><li><b>Form_Obniżka Ceny</b> (form): 53 lines, 0 business-rule lines, 5 procedures</li><li><b>Form_Produkty w koszyku podformularz</b> (form): 0 lines, 0 business-rule lines, 0 procedures</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>15</b> tables, <b>7,479</b> rows<br><b>403</b> lines of VBA (Medium complexity)<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>3,072 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+2</td></tr><tr><td>Business rules in code</td><td>+3</td></tr><tr><td>Calls outside Access</td><td>+2</td></tr><tr><td>Tables</td><td>+2</td></tr><tr><td>Relationships</td><td>+1</td></tr><tr><td>Migration issues</td><td>+3</td></tr><tr><td>Forms</td><td>+2</td></tr></table>
+    </div>
+  </div>
+</details></div><h2>OMES</h2><div class="agency">
+<details>
+  <summary>
+    <div class="name">999 - Northwind_Data.accdb<small>agency_omes/999 - Northwind_Data.accdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>4</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_omes/999 - Northwind_Data.accdb" data-rec="Move data" aria-label="Owner decision for 999 - Northwind_Data.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul><li>8 local tables (+1 pts).</li><li>8 migration issues (+3 pts).</li></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>8</b> tables, <b>3,202</b> rows<br>No VBA code<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>1,044 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>Tables</td><td>+1</td></tr><tr><td>Migration issues</td><td>+3</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Access_Object_Metrics_Test.mdb<small>agency_omes/Access_Object_Metrics_Test.mdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>4</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_omes/Access_Object_Metrics_Test.mdb" data-rec="Move data" aria-label="Owner decision for Access_Object_Metrics_Test.mdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul><li>2 lines of VBA (+1 pts).</li><li>~1 lines hold business logic (+1 pts).</li><li>6 local tables (+1 pts).</li><li>1 macro(s) detected (+1 pts).</li></ul>
+      <h3>What the code does</h3><p>No VBA code found.</p><p><b>1</b> business-rule lines; <b>1</b> macros; <b>1</b> forms; <b>1</b> reports; <b>1</b> query rule hits.</p><p class='note'>External calls: none. Analysis: heuristic</p>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>6</b> tables, <b>7</b> rows<br><b>2</b> lines of VBA (None complexity)<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>224 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+1</td></tr><tr><td>Business rules in code</td><td>+1</td></tr><tr><td>Tables</td><td>+1</td></tr><tr><td>Macros</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Asset_Inventory.accdb<small>agency_omes/Asset_Inventory.accdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>1</b> score</div>
+    <div class="num"><b>6</b> users</div>
+    <div><select data-path="agency_omes/Asset_Inventory.accdb" data-rec="Move data" aria-label="Owner decision for Asset_Inventory.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul><li>14 lines of VBA (+1 pts).</li></ul>
+      <h3>What the code does</h3><p>1 modules, 14 lines of code. 1 form module(s). No business logic detected. About 14 lines handle forms and navigation.</p><p><b>0</b> business-rule lines; <b>0</b> macros; <b>1</b> forms; <b>0</b> reports; <b>0</b> query rule hits.</p><p class='note'>External calls: none. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Form_frmAssets</b> (form): 14 lines, 0 business-rule lines, 4 procedures</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>3</b> tables, <b>420</b> rows<br><b>14</b> lines of VBA (Low complexity)<br>Last activity <b>2026-11-30</b>, <b>6</b> users in 90 days<br>496 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Training_Signups_2019.accdb<small>agency_omes/Training_Signups_2019.accdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>0</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_omes/Training_Signups_2019.accdb" data-rec="Move data" aria-label="Owner decision for Training_Signups_2019.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>2</b> tables, <b>334</b> rows<br>No VBA code<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>412 KB, role: standalone</div>
+      
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">vbaV2007.accdb<small>agency_omes/vbaV2007.accdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>1</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_omes/vbaV2007.accdb" data-rec="Move data" aria-label="Owner decision for vbaV2007.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul><li>16 lines of VBA (+1 pts).</li></ul>
+      <h3>What the code does</h3><p>3 modules, 16 lines of code. 1 form module(s). No business logic detected. About 15 lines handle forms and navigation.</p><p><b>0</b> business-rule lines; <b>0</b> macros; <b>1</b> forms; <b>0</b> reports; <b>0</b> query rule hits.</p><p class='note'>External calls: none. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Class1</b> (standard): 7 lines, 0 business-rule lines, 2 procedures</li><li><b>Form_Form1</b> (form): 3 lines, 0 business-rule lines, 1 procedures</li><li><b>Module1</b> (standard): 6 lines, 0 business-rule lines, 2 procedures</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>0</b> tables, <b>0</b> rows<br><b>16</b> lines of VBA (Low complexity)<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>368 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details></div><h2>OSDH</h2><div class="agency">
+<details>
+  <summary>
+    <div class="name">Inspections_BE.accdb<small>agency_osdh/Inspections_BE.accdb</small></div>
+    <div><span class="pill" style="background:var(--move)">Move data</span></div>
+    <div class="num"><b>1</b> score</div>
+    <div class="num"><b>18</b> users</div>
+    <div><select data-path="agency_osdh/Inspections_BE.accdb" data-rec="Move data" aria-label="Owner decision for Inspections_BE.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Move data">Confirm: Move data</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Load tables into Amazon Aurora PostgreSQL with an AWS Amplify web app, or into the S3 data lake with Amazon QuickSight if used mainly for reporting.</p>
+      <h3>Why</h3><ul><li>18 users in 90 days (+1 pts).</li><li>Back end used by: Inspections_FE.accdb.</li></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>4</b> tables, <b>2,938</b> rows<br>No VBA code<br>Last activity <b>2026-11-30</b>, <b>18</b> users in 90 days<br>736 KB, role: back end</div>
+      <h3>Score</h3><table class="score"><tr><td>Users (90 days)</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Access_Example_VBA.accdb<small>agency_osdh/Access_Example_VBA.accdb</small></div>
+    <div><span class="pill" style="background:var(--rebuild)">Rebuild</span></div>
+    <div class="num"><b>23</b> score</div>
+    <div class="num"><b>0</b> users</div>
+    <div><select data-path="agency_osdh/Access_Example_VBA.accdb" data-rec="Rebuild" aria-label="Owner decision for Access_Example_VBA.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Rebuild">Confirm: Rebuild</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Rebuild as a cloud-native web app (Amplify, API Gateway, Lambda, Aurora PostgreSQL); start from the VBA analysis below.</p>
+      <h3>Why</h3><ul><li>7115 lines of VBA (+3 pts).</li><li>~4036 lines hold business logic (+5 pts).</li><li>External calls: Database writes (DML), Windows API calls (+4 pts).</li><li>11 local tables (+2 pts).</li><li>5 migration issues (+3 pts).</li><li>13 form module(s) (+2 pts).</li><li>8 report module(s) (+2 pts).</li><li>27 query-embedded business rule pattern(s) (+2 pts).</li></ul>
+      <h3>What the code does</h3><p>33 modules, 7115 lines of code. 13 form module(s). 8 report module(s). About 4036 lines hold business logic (CreateDTPControl, ReDraw, MonthRows, MonthColumns...). About 2211 lines handle forms and navigation. 27 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); Windows API calls. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML).</p><p><b>4036</b> business-rule lines; <b>0</b> macros; <b>13</b> forms; <b>8</b> reports; <b>27</b> query rule hits.</p><p class='note'>External calls: Database writes (DML), Windows API calls. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>clsMonthCal</b> (standard): 960 lines, 410 business-rule lines, 52 procedures; rules: CreateDTPControl, ReDraw, MonthRows, MonthColumns, FontSize, SetViewableMonths, SetBoldDayState, Class_Initialize, Class_Terminate, GetProperty</li><li><b>Form_001_About_frm</b> (form): 84 lines, 44 business-rule lines, 5 procedures; rules: GetProperties, IsTestDbs</li><li><b>Form_002_Splash_Screen_frm</b> (form): 26 lines, 17 business-rule lines, 3 procedures; rules: GetProperties</li><li><b>Form_003_Buttons_frm</b> (form): 288 lines, 0 business-rule lines, 17 procedures</li><li><b>Form_004_DSN_Password_frm</b> (form): 148 lines, 77 business-rule lines, 11 procedures; rules: sLogin, OpenDbs</li><li><b>Form_005_Access_Security_frm</b> (form): 344 lines, 201 business-rule lines, 14 procedures; rules: CheckPassword, ChangePassword, IsAdminsGrp, GetLoggedUsers, GetUserList</li><li><b>Form_006_Dialogbox_Examples_frm</b> (form): 13 lines, 0 business-rule lines, 4 procedures</li><li><b>Form_010_Date_Calendar_frm</b> (form): 121 lines, 58 business-rule lines, 7 procedures; rules: SetControlDate, UpdateDateControl</li><li><b>Form_301_Roulette_frm</b> (form): 164 lines, 26 business-rule lines, 7 procedures; rules: RotateGraph</li><li><b>Form_700_Create_Filelist_frm</b> (form): 262 lines, 190 business-rule lines, 10 procedures; rules: GetFiles, RecursiveDir, TrailingSlash, CutFirstWord, CutLastWord, ReplaceStr</li><li><b>Form_800_Link_Manager_frm</b> (form): 769 lines, 428 business-rule lines, 25 procedures; rules: LoadArrayOfLinks, SortArray, LoadSelectedConnects, UpdateConnections, RowSourceTypeConnections, RowSourceTypeObjects, ArrayOfODBCConnects, LoadConnectArray, UpdateObjects, UpdateLinks</li><li><b>Form_900_Check_Runtime_frm</b> (form): 156 lines, 54 business-rule lines, 10 procedures; rules: OpenObject</li><li><b>Form_950_Leszynski_Conventions_frm</b> (form): 19 lines, 19 business-rule lines, 1 procedures; rules: OpenDetailReport</li><li><b>Form_980_Data_Dictionary_frm</b> (form): 205 lines, 178 business-rule lines, 5 procedures; rules: DocumentTables, FieldType</li><li><b>modCalendar</b> (standard): 1003 lines, 462 business-rule lines, 18 procedures; rules: ShowMonthCalendar, WindowProc, SetMonths, sWindowPosition, UpdateCursor</li><li><b>modDate</b> (standard): 240 lines, 185 business-rule lines, 20 procedures; rules: Timedelay, Age, DaysInMonthMS, EndOfWeek, FormatInterval, LastBusDay, Num2Date, String2Date, WorkDays</li><li><b>modFileFunctions</b> (standard): 465 lines, 390 business-rule lines, 14 procedures; rules: RefreshLinks, GetDirectory, FindFile, ReturnAllFiles, RecursiveDir, TrailingSlash, MSA_CreateFilterString, MSA_ConvertFilterString, MSA_GetSaveFileName, MSA_SimpleGetSaveFileName, MSA_GetOpenFileName, MSA_SimpleGetOpenFileName, OF_to_MSAOF, MSAOF_to_OF</li><li><b>modMain</b> (standard): 100 lines, 83 business-rule lines, 4 procedures; rules: OSUserID, GetObjectDescription, GetObjectTypeName</li><li><b>modMathAreaVolume</b> (standard): 53 lines, 5 business-rule lines, 17 procedures; rules: ATriangle2</li><li><b>modMathCumulative</b> (standard): 131 lines, 131 business-rule lines, 2 procedures; rules: CumulativeValue, DeCumulativeValue</li><li><b>modMathStatistics</b> (standard): 57 lines, 38 business-rule lines, 6 procedures; rules: Factorial, FactorialR, Regress</li><li><b>modMathTrig</b> (standard): 104 lines, 41 business-rule lines, 24 procedures; rules: ArcCos, ArcSin, ATan2</li><li><b>modMathXYZ</b> (standard): 80 lines, 66 business-rule lines, 8 procedures; rules: DegToDMS, DegToDMSStr, DMSStrToDeg, GreatArcDistance, LatLongToXYZ, XYZToLatLong</li><li><b>modOutlook</b> (standard): 139 lines, 139 business-rule lines, 3 procedures; rules: ImportContactsFromOutlook, ImportCalendarFromOutlook, PushAppointments</li><li><b>modString</b> (standard): 454 lines, 424 business-rule lines, 23 procedures; rules: ParseCSZ, ParseName, Proper, ProperEx, StrToHex, CountCSVWords, CountWords, CutFirstWord, CutLastWord, ReplaceStr, GetCSVWord, GetWord, Like2, LPad, ParseItemsToArray, RPad, ParseArticle</li><li><b>Report_001_Organization_Logo_srp</b> (form): 0 lines, 0 business-rule lines, 0 procedures</li><li><b>Report_099_Object_Listing_Report_rpt</b> (form): 269 lines, 199 business-rule lines, 9 procedures; rules: GetObjectDescription, GetObjectTypeName, GetProcedureList, GetReportSource, ReplaceStr</li><li><b>Report_803_Object_Calendar_List_rpt</b> (form): 130 lines, 55 business-rule lines, 8 procedures; rules: Report_Page, ReplaceStr</li><li><b>Report_803a_Calendar_List_srp</b> (form): 0 lines, 0 business-rule lines, 0 procedures</li><li><b>Report_804_Weekly_Report_rpt</b> (form): 35 lines, 14 business-rule lines, 4 procedures; rules: YearStart</li><li><b>Report_805_Timeline_Report_rpt</b> (form): 187 lines, 25 business-rule lines, 6 procedures; rules: ReplaceStr</li><li><b>Report_950_Leszynski_Conventions_rpt</b> (form): 16 lines, 0 business-rule lines, 3 procedures</li><li><b>Report_980_Data_Dictionary_rpt</b> (form): 93 lines, 77 business-rule lines, 4 procedures; rules: FormatName, ReplaceStr, GetObjectDescription</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>11</b> tables, <b>1,171</b> rows<br><b>7115</b> lines of VBA (High complexity)<br>Last activity <b>2026-11-30</b>, <b>0</b> users in 90 days<br>3,308 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+3</td></tr><tr><td>Business rules in code</td><td>+5</td></tr><tr><td>Calls outside Access</td><td>+4</td></tr><tr><td>Tables</td><td>+2</td></tr><tr><td>Migration issues</td><td>+3</td></tr><tr><td>Forms</td><td>+2</td></tr><tr><td>Reports</td><td>+2</td></tr><tr><td>Query-embedded business rules</td><td>+2</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Employee_Directory.accdb<small>agency_osdh/Employee_Directory.accdb</small></div>
+    <div><span class="pill" style="background:var(--replace)">Replace</span></div>
+    <div class="num"><b>1</b> score</div>
+    <div class="num"><b>25</b> users</div>
+    <div><select data-path="agency_osdh/Employee_Directory.accdb" data-rec="Replace" aria-label="Owner decision for Employee_Directory.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Replace">Confirm: Replace</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Human review">Change to: Human review</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>Move users and data into the matching enterprise system.</p>
+      <h3>Why</h3><ul><li>25 users in 90 days (+1 pts).</li><li>Structure matches Statewide HR system (replace with the system OMES runs) (columns: EmployeeID, HireDate, PositionID, SupervisorID, DepartmentID, PayGrade).</li></ul>
+      
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>3</b> tables, <b>274</b> rows<br>No VBA code<br>Last activity <b>2026-11-30</b>, <b>25</b> users in 90 days<br>464 KB, role: standalone</div>
+      <h3>Score</h3><table class="score"><tr><td>Users (90 days)</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details>
+<details>
+  <summary>
+    <div class="name">Inspections_FE.accdb<small>agency_osdh/Inspections_FE.accdb</small></div>
+    <div><span class="pill" style="background:var(--review)">Human review</span></div>
+    <div class="num"><b>5</b> score</div>
+    <div class="num"><b>18</b> users</div>
+    <div><select data-path="agency_osdh/Inspections_FE.accdb" data-rec="Human review" aria-label="Owner decision for Inspections_FE.accdb"><option value="Pending" selected>Pending</option><option value="Confirm: Human review">Confirm: Human review</option><option value="Change to: Retire">Change to: Retire</option><option value="Change to: Move data">Change to: Move data</option><option value="Change to: Rebuild">Change to: Rebuild</option><option value="Change to: Replace">Change to: Replace</option><option value="Change to: Manual review">Change to: Manual review</option></select></div>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>Recommended action</h3><p>A reviewer decides between Move data and Rebuild.</p>
+      <h3>Why</h3><ul><li>559 lines of VBA (+2 pts).</li><li>~13 lines hold business logic (+1 pts).</li><li>18 users in 90 days (+1 pts).</li><li>5 form module(s) (+1 pts).</li><li>Score 5 falls between Move data (≤4) and Rebuild (≥9).</li><li>Front end with linked tables: screens become an Amplify web app when the back end moves to Aurora PostgreSQL.</li></ul>
+      <h3>What the code does</h3><p>6 modules, 559 lines of code. 5 form module(s). About 13 lines hold business logic (RelinkBackEnd). About 546 lines handle forms and navigation. 2 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Policy/threshold keywords: score.</p><p><b>13</b> business-rule lines; <b>0</b> macros; <b>5</b> forms; <b>0</b> reports; <b>2</b> query rule hits.</p><p class='note'>External calls: none. Analysis: heuristic</p><h3>VBA module evidence</h3><ul><li><b>Form_frmFacility</b> (form): 155 lines, 0 business-rule lines, 39 procedures</li><li><b>Form_frmInspection</b> (form): 155 lines, 0 business-rule lines, 39 procedures</li><li><b>Form_frmInspectorSchedule</b> (form): 107 lines, 0 business-rule lines, 27 procedures</li><li><b>Form_frmMain</b> (form): 22 lines, 0 business-rule lines, 7 procedures</li><li><b>Form_frmViolations</b> (form): 107 lines, 0 business-rule lines, 27 procedures</li><li><b>modStartup</b> (standard): 13 lines, 13 business-rule lines, 1 procedures; rules: RelinkBackEnd</li></ul>
+    </div>
+    <div>
+      <h3>Facts</h3><div class="facts"><b>1</b> tables, <b>2</b> rows<br><b>4</b> linked tables to Inspections_BE.accdb<br><b>559</b> lines of VBA (Low complexity)<br>Last activity <b>2026-11-30</b>, <b>18</b> users in 90 days<br>380 KB, role: front end</div>
+      <h3>Score</h3><table class="score"><tr><td>VBA volume</td><td>+2</td></tr><tr><td>Business rules in code</td><td>+1</td></tr><tr><td>Users (90 days)</td><td>+1</td></tr><tr><td>Forms</td><td>+1</td></tr></table>
+    </div>
+  </div>
+</details></div>
+<div class="tools"><button type="button" onclick="download()">Download owner decisions (CSV)</button>
+<span class="note">Select a row to see the reasons, score, and VBA analysis. Decisions save automatically when served locally.</span></div>
+</main><script>
+function download(){
+  const rows=[["path","recommended","owner_decision"]];
+  document.querySelectorAll('select[data-path]').forEach(s=>rows.push([s.dataset.path,s.dataset.rec,s.value]));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='owner_decisions.csv';a.click();
+}
+async function saveDecision(select){
+  const selected=select.value;
+  const decision=selected.startsWith('Confirm: ')?selected.slice(9):selected.startsWith('Change to: ')?selected.slice(11):selected;
+  if(decision==='Pending')return;
+  try{
+    const response=await fetch('/api/decisions',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({path:select.dataset.path,owner_decision:decision})});
+    if(!response.ok)throw new Error(await response.text());
+    select.dataset.saved='true';
+  }catch(error){
+    select.dataset.saved='false';
+    console.warn('Decision was not saved to the review server. Use the CSV download when offline.',error);
+  }
+}
+document.querySelectorAll('select[data-path]').forEach(s=>{
+  s.addEventListener('click',e=>e.stopPropagation());
+  s.addEventListener('change',()=>saveDecision(s));
+});
+async function watchReport(){
+  try{
+    const response=await fetch('/api/version',{cache:'no-store'});
+    if(response.ok){
+      const current=(await response.json()).version;
+      if(window.__omesReportVersion&&current!==window.__omesReportVersion){location.reload();return;}
+      window.__omesReportVersion=current;
+    }
+  }catch(error){ /* Static file use remains supported without a server. */ }
+  setTimeout(watchReport,2500);
+}
+watchReport();
+</script></body></html>

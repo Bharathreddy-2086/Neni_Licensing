@@ -1,0 +1,1844 @@
+[
+  {
+    "file_id": "b9f863fe-fbe7-4110-92d5-b598be5c76ff",
+    "path": "agency_dhs/Grants_Tracker.accdb",
+    "agency": "agency_dhs",
+    "file_name": "Grants_Tracker.accdb",
+    "size_kb": 1008,
+    "last_activity": "2026-11-30",
+    "users_90d": 37,
+    "usage_source": "audit_log",
+    "sha256": "7892b3f66fa3c8e4aeb0b57f0bd150948d297bc45223a24f643227d23c7fb431",
+    "recommendation": "Rebuild",
+    "confidence": "medium",
+    "score": 23,
+    "score_breakdown": {
+      "VBA volume": 2,
+      "Business rules in code": 5,
+      "Calls outside Access": 8,
+      "Users (90 days)": 2,
+      "Used across agencies": 1,
+      "Tables": 1,
+      "Relationships": 1,
+      "Migration issues": 2,
+      "Query-embedded business rules": 1
+    },
+    "reasons": [
+      "262 lines of VBA (+2 pts).",
+      "~150 lines hold business logic (+5 pts).",
+      "External calls: Database writes (DML), File import and export, Office automation (Excel, Outlook, Word), Windows API calls (+8 pts).",
+      "37 users in 90 days (+2 pts).",
+      "Used by domains outside dhs: osdh (+1 pts).",
+      "7 local tables (+1 pts).",
+      "5 relationships (+1 pts).",
+      "2 migration issues (+2 pts).",
+      "9 query-embedded business rule pattern(s) (+1 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Rebuild",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 7,
+    "linked_tables": 0,
+    "rows": 6580,
+    "relationships": 5,
+    "migration_issues": [
+      "Table without primary key: AuditLog",
+      "OLE object column Applicants.SignedAgreement"
+    ],
+    "vba_lines": 262,
+    "business_rule_lines": 150,
+    "external_calls": [
+      "Database writes (DML)",
+      "File import and export",
+      "Office automation (Excel, Outlook, Word)",
+      "Windows API calls"
+    ],
+    "vba_summary": "5 modules, 262 lines of code. 1 form module(s). About 150 lines hold business logic (ProratedAward, BuildDisbursementSchedule, GetRuleThreshold, IsIncomeEligible...). About 103 lines handle forms and navigation. 9 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); File import and export; Office automation (Excel, Outlook, Word); Windows API calls. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML). Policy/threshold keywords: award, grant, limit, score, threshold.",
+    "vba_complexity": "High",
+    "vba_modules": [
+      {
+        "module_name": "Form_frmApplications",
+        "source_file": "Form_frmApplications.cls",
+        "module_type": "form",
+        "line_count": 37,
+        "business_rule_lines": 0,
+        "ui_lines": 37,
+        "procedure_count": 7,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "Form_Current",
+          "cboStatusFilter_AfterUpdate",
+          "cmdScore_Click",
+          "cmdApprove_Click",
+          "cmdReport_Click",
+          "cmdClose_Click"
+        ]
+      },
+      {
+        "module_name": "modAwardCalc",
+        "source_file": "modAwardCalc.bas",
+        "module_type": "standard",
+        "line_count": 64,
+        "business_rule_lines": 37,
+        "ui_lines": 27,
+        "procedure_count": 5,
+        "rule_procedures": [
+          "ProratedAward",
+          "BuildDisbursementSchedule"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modEligibility",
+        "source_file": "modEligibility.bas",
+        "module_type": "standard",
+        "line_count": 105,
+        "business_rule_lines": 91,
+        "ui_lines": 12,
+        "procedure_count": 10,
+        "rule_procedures": [
+          "GetRuleThreshold",
+          "IsIncomeEligible",
+          "MeetsLocalMatch",
+          "IsDisasterCounty",
+          "ScoreApplication",
+          "IsRuralCounty",
+          "RecalculateAllScores"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modReports",
+        "source_file": "modReports.bas",
+        "module_type": "standard",
+        "line_count": 39,
+        "business_rule_lines": 22,
+        "ui_lines": 17,
+        "procedure_count": 3,
+        "rule_procedures": [
+          "EmailReport",
+          "ExportTreasuryFile"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modUtility",
+        "source_file": "modUtility.bas",
+        "module_type": "standard",
+        "line_count": 17,
+        "business_rule_lines": 0,
+        "ui_lines": 10,
+        "procedure_count": 2,
+        "rule_procedures": [],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 1,
+    "report_count": 0,
+    "query_business_rule_hits": 9,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "18506f05-e15a-427e-a5ac-768705cf8e65",
+    "path": "agency_dhs/Payroll_Adjustments_PROTECTED.accdb",
+    "agency": "agency_dhs",
+    "file_name": "Payroll_Adjustments_PROTECTED.accdb",
+    "size_kb": 8,
+    "last_activity": "2026-11-30",
+    "users_90d": 2,
+    "usage_source": "audit_log",
+    "sha256": "aebe2e7fd91cab2c4f946267dfbf0d7a0c240b9a4a0ac05e25cfa73ed6d76af8",
+    "recommendation": "Manual review",
+    "confidence": "high",
+    "score": null,
+    "score_breakdown": {},
+    "reasons": [
+      "File is not readable (category: unsupported).",
+      "Reader message: IOException: Unsupported version: 105"
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Manual review",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00"
+  },
+  {
+    "file_id": "c3b1b89c-4a71-454d-b9ad-128a5535a473",
+    "path": "agency_dhs/old_backups/Copy of Grants_Tracker.accdb",
+    "agency": "agency_dhs",
+    "file_name": "Copy of Grants_Tracker.accdb",
+    "size_kb": 1008,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "7892b3f66fa3c8e4aeb0b57f0bd150948d297bc45223a24f643227d23c7fb431",
+    "recommendation": "Retire",
+    "confidence": "low",
+    "score": 4,
+    "score_breakdown": {
+      "Tables": 1,
+      "Relationships": 1,
+      "Migration issues": 2
+    },
+    "reasons": [
+      "7 local tables (+1 pts).",
+      "5 relationships (+1 pts).",
+      "2 migration issues (+2 pts).",
+      "Exact duplicate (SHA-256) of agency_dhs/Grants_Tracker.accdb."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Retire",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 7,
+    "linked_tables": 0,
+    "rows": 6580,
+    "relationships": 5,
+    "migration_issues": [
+      "Table without primary key: AuditLog",
+      "OLE object column Applicants.SignedAgreement"
+    ],
+    "vba_lines": 0,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 0,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "9b45b5b9-ec91-4b8b-b7e2-e6ffcd5f3d61",
+    "path": "agency_odot/Fleet_Maintenance.accdb",
+    "agency": "agency_odot",
+    "file_name": "Fleet_Maintenance.accdb",
+    "size_kb": 672,
+    "last_activity": "2026-11-30",
+    "users_90d": 9,
+    "usage_source": "audit_log",
+    "sha256": "3e702bdf54089a8e48bccfa45a874e255c810923890dd83cdf0e28989ae26231",
+    "recommendation": "Rebuild",
+    "confidence": "high",
+    "score": 9,
+    "score_breakdown": {
+      "VBA volume": 1,
+      "Business rules in code": 3,
+      "Calls outside Access": 4,
+      "Query-embedded business rules": 1
+    },
+    "reasons": [
+      "79 lines of VBA (+1 pts).",
+      "~53 lines hold business logic (+3 pts).",
+      "External calls: Database writes (DML), File import and export (+4 pts).",
+      "8 query-embedded business rule pattern(s) (+1 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Rebuild",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 3,
+    "linked_tables": 0,
+    "rows": 3840,
+    "relationships": 2,
+    "migration_issues": [],
+    "vba_lines": 79,
+    "business_rule_lines": 53,
+    "external_calls": [
+      "Database writes (DML)",
+      "File import and export"
+    ],
+    "vba_summary": "2 modules, 79 lines of code. 1 form module(s). About 53 lines hold business logic (ServiceIntervalMiles, IsServiceDue, ReplacementCandidate, BuildServiceDueList). About 26 lines handle forms and navigation. 8 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); File import and export. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML).",
+    "vba_complexity": "High",
+    "vba_modules": [
+      {
+        "module_name": "Form_frmVehicles",
+        "source_file": "Form_frmVehicles.cls",
+        "module_type": "form",
+        "line_count": 15,
+        "business_rule_lines": 0,
+        "ui_lines": 15,
+        "procedure_count": 4,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Current",
+          "cmdServiceDue_Click",
+          "cmdAddService_Click",
+          "cmdClose_Click"
+        ]
+      },
+      {
+        "module_name": "modServiceDue",
+        "source_file": "modServiceDue.bas",
+        "module_type": "standard",
+        "line_count": 64,
+        "business_rule_lines": 53,
+        "ui_lines": 11,
+        "procedure_count": 5,
+        "rule_procedures": [
+          "ServiceIntervalMiles",
+          "IsServiceDue",
+          "ReplacementCandidate",
+          "BuildServiceDueList"
+        ],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 1,
+    "report_count": 0,
+    "query_business_rule_hits": 8,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "e7c95c6a-b0c3-428c-9eb1-19b96ce24172",
+    "path": "agency_odot/Online_Shop.accdb",
+    "agency": "agency_odot",
+    "file_name": "Online_Shop.accdb",
+    "size_kb": 3072,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "a6febb11a5d200526d13fef1a3d31885193a1feaed73f6923580427ea44dac9a",
+    "recommendation": "Rebuild",
+    "confidence": "low",
+    "score": 15,
+    "score_breakdown": {
+      "VBA volume": 2,
+      "Business rules in code": 3,
+      "Calls outside Access": 2,
+      "Tables": 2,
+      "Relationships": 1,
+      "Migration issues": 3,
+      "Forms": 2
+    },
+    "reasons": [
+      "403 lines of VBA (+2 pts).",
+      "~78 lines hold business logic (+3 pts).",
+      "External calls: Database writes (DML) (+2 pts).",
+      "15 local tables (+2 pts).",
+      "8 relationships (+1 pts).",
+      "3 migration issues (+3 pts).",
+      "9 form module(s) (+2 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Rebuild",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 15,
+    "linked_tables": 0,
+    "rows": 7479,
+    "relationships": 8,
+    "migration_issues": [
+      "Table without primary key: Produkty_Kategorie",
+      "Table without primary key: Produkty_zamowienia",
+      "Table without primary key: Koszyk"
+    ],
+    "vba_lines": 403,
+    "business_rule_lines": 78,
+    "external_calls": [
+      "Database writes (DML)"
+    ],
+    "vba_summary": "9 modules, 403 lines of code. 9 form module(s). About 78 lines hold business logic (RandomDate, RandomPESEL, AddRandomOrders). About 325 lines handle forms and navigation. Reaches outside Access: Database writes (DML). Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML). Policy/threshold keywords: rate.",
+    "vba_complexity": "Medium",
+    "vba_modules": [
+      {
+        "module_name": "Form_BazaDanych",
+        "source_file": "Form_BazaDanych.cls",
+        "module_type": "form",
+        "line_count": 4,
+        "business_rule_lines": 0,
+        "ui_lines": 4,
+        "procedure_count": 1,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Activate"
+        ]
+      },
+      {
+        "module_name": "Form_Formularze",
+        "source_file": "Form_Formularze.cls",
+        "module_type": "form",
+        "line_count": 4,
+        "business_rule_lines": 0,
+        "ui_lines": 4,
+        "procedure_count": 1,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Activate"
+        ]
+      },
+      {
+        "module_name": "Form_Generator",
+        "source_file": "Form_Generator.cls",
+        "module_type": "form",
+        "line_count": 253,
+        "business_rule_lines": 78,
+        "ui_lines": 175,
+        "procedure_count": 12,
+        "rule_procedures": [
+          "RandomDate",
+          "RandomPESEL",
+          "AddRandomOrders"
+        ],
+        "event_procedures": [
+          "debug_del_Click",
+          "Form_Activate",
+          "Polecenie52_Click"
+        ]
+      },
+      {
+        "module_name": "Form_Klienci",
+        "source_file": "Form_Klienci.cls",
+        "module_type": "form",
+        "line_count": 6,
+        "business_rule_lines": 0,
+        "ui_lines": 6,
+        "procedure_count": 1,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Polecenie58_Click"
+        ]
+      },
+      {
+        "module_name": "Form_Magazyn",
+        "source_file": "Form_Magazyn.cls",
+        "module_type": "form",
+        "line_count": 44,
+        "business_rule_lines": 0,
+        "ui_lines": 44,
+        "procedure_count": 4,
+        "rule_procedures": [],
+        "event_procedures": [
+          "error_Click",
+          "kwerenda_niedostepn_Click",
+          "lista_AfterUpdate",
+          "ustaw_Click"
+        ]
+      },
+      {
+        "module_name": "Form_Menu",
+        "source_file": "Form_Menu.cls",
+        "module_type": "form",
+        "line_count": 4,
+        "business_rule_lines": 0,
+        "ui_lines": 4,
+        "procedure_count": 1,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Activate"
+        ]
+      },
+      {
+        "module_name": "Form_Narz\u0119dzia",
+        "source_file": "Form_Narz\u0119dzia.cls",
+        "module_type": "form",
+        "line_count": 35,
+        "business_rule_lines": 0,
+        "ui_lines": 35,
+        "procedure_count": 4,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Activate",
+          "Polecenie45_Click",
+          "Polecenie46_Click"
+        ]
+      },
+      {
+        "module_name": "Form_Obni\u017cka Ceny",
+        "source_file": "Form_Obni\u017cka Ceny.cls",
+        "module_type": "form",
+        "line_count": 53,
+        "business_rule_lines": 0,
+        "ui_lines": 53,
+        "procedure_count": 5,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Lista35_AfterUpdate",
+          "obnizka_AfterUpdate",
+          "zastosuj_Click"
+        ]
+      },
+      {
+        "module_name": "Form_Produkty w koszyku podformularz",
+        "source_file": "Form_Produkty w koszyku podformularz.cls",
+        "module_type": "form",
+        "line_count": 0,
+        "business_rule_lines": 0,
+        "ui_lines": 0,
+        "procedure_count": 0,
+        "rule_procedures": [],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 9,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "e3a67b3c-e9da-425b-abe3-18d388692dd7",
+    "path": "agency_omes/999 - Northwind_Data.accdb",
+    "agency": "agency_omes",
+    "file_name": "999 - Northwind_Data.accdb",
+    "size_kb": 1044,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "1a651024e572508a4f9872dd1c257644dc0d9a72efe970ed10fd0e9e073139f1",
+    "recommendation": "Move data",
+    "confidence": "low",
+    "score": 4,
+    "score_breakdown": {
+      "Tables": 1,
+      "Migration issues": 3
+    },
+    "reasons": [
+      "8 local tables (+1 pts).",
+      "8 migration issues (+3 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 8,
+    "linked_tables": 0,
+    "rows": 3202,
+    "relationships": 0,
+    "migration_issues": [
+      "Table without primary key: Categories",
+      "Table without primary key: Employees",
+      "Table without primary key: Shippers",
+      "Table without primary key: Orders",
+      "Table without primary key: Customers",
+      "Table without primary key: Products",
+      "Table without primary key: Suppliers",
+      "Table without primary key: Order_Details"
+    ],
+    "vba_lines": 0,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 0,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "1753c81f-ac7a-4cd1-b52f-5130faeeabe4",
+    "path": "agency_omes/Access_Object_Metrics_Test.mdb",
+    "agency": "agency_omes",
+    "file_name": "Access_Object_Metrics_Test.mdb",
+    "size_kb": 224,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "6fc5c39b6cc40a99742d958b4be79e6d64286d4d76080ffaffbe7147634052c8",
+    "recommendation": "Move data",
+    "confidence": "low",
+    "score": 4,
+    "score_breakdown": {
+      "VBA volume": 1,
+      "Business rules in code": 1,
+      "Tables": 1,
+      "Macros": 1
+    },
+    "reasons": [
+      "2 lines of VBA (+1 pts).",
+      "~1 lines hold business logic (+1 pts).",
+      "6 local tables (+1 pts).",
+      "1 macro(s) detected (+1 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 6,
+    "linked_tables": 0,
+    "rows": 7,
+    "relationships": 0,
+    "migration_issues": [],
+    "vba_lines": 2,
+    "business_rule_lines": 1,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 1,
+    "form_count": 1,
+    "report_count": 1,
+    "query_business_rule_hits": 1,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "e5dfe04f-0dc8-4f99-ace3-e47c06e9ad35",
+    "path": "agency_omes/Asset_Inventory.accdb",
+    "agency": "agency_omes",
+    "file_name": "Asset_Inventory.accdb",
+    "size_kb": 496,
+    "last_activity": "2026-11-30",
+    "users_90d": 6,
+    "usage_source": "audit_log",
+    "sha256": "bf28aea7dd0f9c0c57750357f35163808c2eb7d3f318ef916fa14290e196f215",
+    "recommendation": "Move data",
+    "confidence": "high",
+    "score": 1,
+    "score_breakdown": {
+      "VBA volume": 1
+    },
+    "reasons": [
+      "14 lines of VBA (+1 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 3,
+    "linked_tables": 0,
+    "rows": 420,
+    "relationships": 2,
+    "migration_issues": [],
+    "vba_lines": 14,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "1 modules, 14 lines of code. 1 form module(s). No business logic detected. About 14 lines handle forms and navigation.",
+    "vba_complexity": "Low",
+    "vba_modules": [
+      {
+        "module_name": "Form_frmAssets",
+        "source_file": "Form_frmAssets.cls",
+        "module_type": "form",
+        "line_count": 14,
+        "business_rule_lines": 0,
+        "ui_lines": 14,
+        "procedure_count": 4,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "cmdFind_Click",
+          "cmdClear_Click",
+          "cmdClose_Click"
+        ]
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 1,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "95b8b40d-93fe-46cf-8d08-1090352e7685",
+    "path": "agency_omes/Training_Signups_2019.accdb",
+    "agency": "agency_omes",
+    "file_name": "Training_Signups_2019.accdb",
+    "size_kb": 412,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "cf03f6270952c12425b997c1e158fc2680e22d8241cdf31d369f9cc48bff44e1",
+    "recommendation": "Move data",
+    "confidence": "low",
+    "score": 0,
+    "score_breakdown": {},
+    "reasons": [],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 2,
+    "linked_tables": 0,
+    "rows": 334,
+    "relationships": 0,
+    "migration_issues": [],
+    "vba_lines": 0,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 0,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "bcc02589-65f4-47b3-9186-526dfccea9f7",
+    "path": "agency_omes/vbaV2007.accdb",
+    "agency": "agency_omes",
+    "file_name": "vbaV2007.accdb",
+    "size_kb": 368,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "eaca8dc98fe36a37b5496c19a9f40d90d95a2bb4b27908e4bdfa6824d6168a8a",
+    "recommendation": "Move data",
+    "confidence": "low",
+    "score": 1,
+    "score_breakdown": {
+      "VBA volume": 1
+    },
+    "reasons": [
+      "16 lines of VBA (+1 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 0,
+    "linked_tables": 0,
+    "rows": 0,
+    "relationships": 0,
+    "migration_issues": [],
+    "vba_lines": 16,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "3 modules, 16 lines of code. 1 form module(s). No business logic detected. About 15 lines handle forms and navigation.",
+    "vba_complexity": "Low",
+    "vba_modules": [
+      {
+        "module_name": "Class1",
+        "source_file": "Class1.bas",
+        "module_type": "standard",
+        "line_count": 7,
+        "business_rule_lines": 0,
+        "ui_lines": 6,
+        "procedure_count": 2,
+        "rule_procedures": [],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Form_Form1",
+        "source_file": "Form_Form1.cls",
+        "module_type": "form",
+        "line_count": 3,
+        "business_rule_lines": 0,
+        "ui_lines": 3,
+        "procedure_count": 1,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load"
+        ]
+      },
+      {
+        "module_name": "Module1",
+        "source_file": "Module1.bas",
+        "module_type": "standard",
+        "line_count": 6,
+        "business_rule_lines": 0,
+        "ui_lines": 6,
+        "procedure_count": 2,
+        "rule_procedures": [],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 1,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "d080e4af-6f60-4312-ba60-d9284eec67cb",
+    "path": "agency_osdh/Access_Example_VBA.accdb",
+    "agency": "agency_osdh",
+    "file_name": "Access_Example_VBA.accdb",
+    "size_kb": 3308,
+    "last_activity": "2026-11-30",
+    "users_90d": 0,
+    "usage_source": "none",
+    "sha256": "3cd1fc88d70bc93909ae6d190fa9692e709d5641b205fd2f66185c905e42cfbf",
+    "recommendation": "Rebuild",
+    "confidence": "low",
+    "score": 23,
+    "score_breakdown": {
+      "VBA volume": 3,
+      "Business rules in code": 5,
+      "Calls outside Access": 4,
+      "Tables": 2,
+      "Migration issues": 3,
+      "Forms": 2,
+      "Reports": 2,
+      "Query-embedded business rules": 2
+    },
+    "reasons": [
+      "7115 lines of VBA (+3 pts).",
+      "~4036 lines hold business logic (+5 pts).",
+      "External calls: Database writes (DML), Windows API calls (+4 pts).",
+      "11 local tables (+2 pts).",
+      "5 migration issues (+3 pts).",
+      "13 form module(s) (+2 pts).",
+      "8 report module(s) (+2 pts).",
+      "27 query-embedded business rule pattern(s) (+2 pts)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Rebuild",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 11,
+    "linked_tables": 0,
+    "rows": 1171,
+    "relationships": 1,
+    "migration_issues": [
+      "Table without primary key: CMD_LINE_TB",
+      "Table without primary key: DATABASE_STRUCTURE_TB",
+      "Table without primary key: ROULETTE_TB",
+      "Table without primary key: CUM_VAL_TB",
+      "Table without primary key: DECUM_VAL_TB"
+    ],
+    "vba_lines": 7115,
+    "business_rule_lines": 4036,
+    "external_calls": [
+      "Database writes (DML)",
+      "Windows API calls"
+    ],
+    "vba_summary": "33 modules, 7115 lines of code. 13 form module(s). 8 report module(s). About 4036 lines hold business logic (CreateDTPControl, ReDraw, MonthRows, MonthColumns...). About 2211 lines handle forms and navigation. 27 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Reaches outside Access: Database writes (DML); Windows API calls. Uses deprecated DAO/ADO APIs. Contains VBA that writes to the database (DML).",
+    "vba_complexity": "High",
+    "vba_modules": [
+      {
+        "module_name": "clsMonthCal",
+        "source_file": "clsMonthCal.bas",
+        "module_type": "standard",
+        "line_count": 960,
+        "business_rule_lines": 410,
+        "ui_lines": 275,
+        "procedure_count": 52,
+        "rule_procedures": [
+          "CreateDTPControl",
+          "ReDraw",
+          "MonthRows",
+          "MonthColumns",
+          "FontSize",
+          "SetViewableMonths",
+          "SetBoldDayState",
+          "Class_Initialize",
+          "Class_Terminate",
+          "GetProperty"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Form_001_About_frm",
+        "source_file": "Form_001_About_frm.cls",
+        "module_type": "form",
+        "line_count": 84,
+        "business_rule_lines": 44,
+        "ui_lines": 40,
+        "procedure_count": 5,
+        "rule_procedures": [
+          "GetProperties",
+          "IsTestDbs"
+        ],
+        "event_procedures": [
+          "cmdClose_Click",
+          "Form_Load",
+          "lblHidden_DblClick"
+        ]
+      },
+      {
+        "module_name": "Form_002_Splash_Screen_frm",
+        "source_file": "Form_002_Splash_Screen_frm.cls",
+        "module_type": "form",
+        "line_count": 26,
+        "business_rule_lines": 17,
+        "ui_lines": 9,
+        "procedure_count": 3,
+        "rule_procedures": [
+          "GetProperties"
+        ],
+        "event_procedures": [
+          "Form_Open",
+          "Form_Timer"
+        ]
+      },
+      {
+        "module_name": "Form_003_Buttons_frm",
+        "source_file": "Form_003_Buttons_frm.cls",
+        "module_type": "form",
+        "line_count": 288,
+        "business_rule_lines": 0,
+        "ui_lines": 288,
+        "procedure_count": 17,
+        "rule_procedures": [],
+        "event_procedures": [
+          "cmdClose_Click",
+          "cmdRecordAdd_Click",
+          "cmdRecordDelete_Click",
+          "cmdRecordCopy_Click",
+          "cmdRecordPrint_Click",
+          "cmdRecordSave_Click",
+          "cmdRecordUndo_Click",
+          "cmdMailReport_Click",
+          "cmdFindNext_Click",
+          "cmdFindRecord_Click",
+          "cmdFindFirstRecord_Click",
+          "cmdFindLastRecord_Click",
+          "cmdFindNextRecord_Click",
+          "cmdFindPreviousRecord_Click",
+          "cmdFilterQBF_Click",
+          "cmdFilterEdit_Click",
+          "cmdFilterBySelection_Click"
+        ]
+      },
+      {
+        "module_name": "Form_004_DSN_Password_frm",
+        "source_file": "Form_004_DSN_Password_frm.cls",
+        "module_type": "form",
+        "line_count": 148,
+        "business_rule_lines": 77,
+        "ui_lines": 70,
+        "procedure_count": 11,
+        "rule_procedures": [
+          "sLogin",
+          "OpenDbs"
+        ],
+        "event_procedures": [
+          "cmdCancel_Click",
+          "cmdOK_Click",
+          "cmdReadOnly_Click",
+          "Form_Close",
+          "Form_Load",
+          "lblExit_Click",
+          "lblPageVisible_DblClick",
+          "txtPwd_AfterUpdate"
+        ]
+      },
+      {
+        "module_name": "Form_005_Access_Security_frm",
+        "source_file": "Form_005_Access_Security_frm.cls",
+        "module_type": "form",
+        "line_count": 344,
+        "business_rule_lines": 201,
+        "ui_lines": 139,
+        "procedure_count": 14,
+        "rule_procedures": [
+          "CheckPassword",
+          "ChangePassword",
+          "IsAdminsGrp",
+          "GetLoggedUsers",
+          "GetUserList"
+        ],
+        "event_procedures": [
+          "cmdClearPassword_Click",
+          "cmdClose_Click",
+          "cmdOK_Click",
+          "cmdAccounts_Click",
+          "cmdPermissions_Click",
+          "Form_Open",
+          "lblUser_Click",
+          "tabSecurity_Change"
+        ]
+      },
+      {
+        "module_name": "Form_006_Dialogbox_Examples_frm",
+        "source_file": "Form_006_Dialogbox_Examples_frm.cls",
+        "module_type": "form",
+        "line_count": 13,
+        "business_rule_lines": 0,
+        "ui_lines": 13,
+        "procedure_count": 4,
+        "rule_procedures": [],
+        "event_procedures": [
+          "cmdBrowse_Click",
+          "cmdClose_Click",
+          "cmdDBBrowse_Click",
+          "cmdXLBrowse_Click"
+        ]
+      },
+      {
+        "module_name": "Form_010_Date_Calendar_frm",
+        "source_file": "Form_010_Date_Calendar_frm.cls",
+        "module_type": "form",
+        "line_count": 121,
+        "business_rule_lines": 58,
+        "ui_lines": 62,
+        "procedure_count": 7,
+        "rule_procedures": [
+          "SetControlDate",
+          "UpdateDateControl"
+        ],
+        "event_procedures": [
+          "Form_Activate",
+          "Form_Load",
+          "Form_Unload",
+          "txtEnterDate_DblClick",
+          "txtEnterDate_KeyPress"
+        ]
+      },
+      {
+        "module_name": "Form_301_Roulette_frm",
+        "source_file": "Form_301_Roulette_frm.cls",
+        "module_type": "form",
+        "line_count": 164,
+        "business_rule_lines": 26,
+        "ui_lines": 132,
+        "procedure_count": 7,
+        "rule_procedures": [
+          "RotateGraph"
+        ],
+        "event_procedures": [
+          "cmdRun_Click",
+          "Form_Current",
+          "Form_Open"
+        ]
+      },
+      {
+        "module_name": "Form_700_Create_Filelist_frm",
+        "source_file": "Form_700_Create_Filelist_frm.cls",
+        "module_type": "form",
+        "line_count": 262,
+        "business_rule_lines": 190,
+        "ui_lines": 72,
+        "procedure_count": 10,
+        "rule_procedures": [
+          "GetFiles",
+          "RecursiveDir",
+          "TrailingSlash",
+          "CutFirstWord",
+          "CutLastWord",
+          "ReplaceStr"
+        ],
+        "event_procedures": [
+          "cmdClose_Click",
+          "cmdOK_Click"
+        ]
+      },
+      {
+        "module_name": "Form_800_Link_Manager_frm",
+        "source_file": "Form_800_Link_Manager_frm.cls",
+        "module_type": "form",
+        "line_count": 769,
+        "business_rule_lines": 428,
+        "ui_lines": 324,
+        "procedure_count": 25,
+        "rule_procedures": [
+          "LoadArrayOfLinks",
+          "SortArray",
+          "LoadSelectedConnects",
+          "UpdateConnections",
+          "RowSourceTypeConnections",
+          "RowSourceTypeObjects",
+          "ArrayOfODBCConnects",
+          "LoadConnectArray",
+          "UpdateObjects",
+          "UpdateLinks"
+        ],
+        "event_procedures": [
+          "chkIncludePassword_AfterUpdate",
+          "cboListSort_AfterUpdate",
+          "cmdRefresh_Click",
+          "Form_Close",
+          "cmdCancel_Click",
+          "Form_Open",
+          "lstObjects_AfterUpdate",
+          "lstConnections_AfterUpdate",
+          "tabConnections_Change",
+          "txtConnectFailed_KeyDown",
+          "txtNewConnect_DblClick",
+          "txtNewConnect_Enter"
+        ]
+      },
+      {
+        "module_name": "Form_900_Check_Runtime_frm",
+        "source_file": "Form_900_Check_Runtime_frm.cls",
+        "module_type": "form",
+        "line_count": 156,
+        "business_rule_lines": 54,
+        "ui_lines": 95,
+        "procedure_count": 10,
+        "rule_procedures": [
+          "OpenObject"
+        ],
+        "event_procedures": [
+          "cmdClose_Click",
+          "cmdRefresh_Click",
+          "cmdRun_Click",
+          "Form_Load",
+          "lstObjectName_DblClick",
+          "lstObjectName_KeyDown",
+          "tabObject_Change"
+        ]
+      },
+      {
+        "module_name": "Form_950_Leszynski_Conventions_frm",
+        "source_file": "Form_950_Leszynski_Conventions_frm.cls",
+        "module_type": "form",
+        "line_count": 19,
+        "business_rule_lines": 19,
+        "ui_lines": 0,
+        "procedure_count": 1,
+        "rule_procedures": [
+          "OpenDetailReport"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Form_980_Data_Dictionary_frm",
+        "source_file": "Form_980_Data_Dictionary_frm.cls",
+        "module_type": "form",
+        "line_count": 205,
+        "business_rule_lines": 178,
+        "ui_lines": 26,
+        "procedure_count": 5,
+        "rule_procedures": [
+          "DocumentTables",
+          "FieldType"
+        ],
+        "event_procedures": [
+          "Cancel_Click",
+          "Proceed_Click"
+        ]
+      },
+      {
+        "module_name": "modCalendar",
+        "source_file": "modCalendar.bas",
+        "module_type": "standard",
+        "line_count": 1003,
+        "business_rule_lines": 462,
+        "ui_lines": 85,
+        "procedure_count": 18,
+        "rule_procedures": [
+          "ShowMonthCalendar",
+          "WindowProc",
+          "SetMonths",
+          "sWindowPosition",
+          "UpdateCursor"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modDate",
+        "source_file": "modDate.bas",
+        "module_type": "standard",
+        "line_count": 240,
+        "business_rule_lines": 185,
+        "ui_lines": 55,
+        "procedure_count": 20,
+        "rule_procedures": [
+          "Timedelay",
+          "Age",
+          "DaysInMonthMS",
+          "EndOfWeek",
+          "FormatInterval",
+          "LastBusDay",
+          "Num2Date",
+          "String2Date",
+          "WorkDays"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modFileFunctions",
+        "source_file": "modFileFunctions.bas",
+        "module_type": "standard",
+        "line_count": 465,
+        "business_rule_lines": 390,
+        "ui_lines": 0,
+        "procedure_count": 14,
+        "rule_procedures": [
+          "RefreshLinks",
+          "GetDirectory",
+          "FindFile",
+          "ReturnAllFiles",
+          "RecursiveDir",
+          "TrailingSlash",
+          "MSA_CreateFilterString",
+          "MSA_ConvertFilterString",
+          "MSA_GetSaveFileName",
+          "MSA_SimpleGetSaveFileName",
+          "MSA_GetOpenFileName",
+          "MSA_SimpleGetOpenFileName",
+          "OF_to_MSAOF",
+          "MSAOF_to_OF"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMain",
+        "source_file": "modMain.bas",
+        "module_type": "standard",
+        "line_count": 100,
+        "business_rule_lines": 83,
+        "ui_lines": 17,
+        "procedure_count": 4,
+        "rule_procedures": [
+          "OSUserID",
+          "GetObjectDescription",
+          "GetObjectTypeName"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMathAreaVolume",
+        "source_file": "modMathAreaVolume.bas",
+        "module_type": "standard",
+        "line_count": 53,
+        "business_rule_lines": 5,
+        "ui_lines": 48,
+        "procedure_count": 17,
+        "rule_procedures": [
+          "ATriangle2"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMathCumulative",
+        "source_file": "modMathCumulative.bas",
+        "module_type": "standard",
+        "line_count": 131,
+        "business_rule_lines": 131,
+        "ui_lines": 0,
+        "procedure_count": 2,
+        "rule_procedures": [
+          "CumulativeValue",
+          "DeCumulativeValue"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMathStatistics",
+        "source_file": "modMathStatistics.bas",
+        "module_type": "standard",
+        "line_count": 57,
+        "business_rule_lines": 38,
+        "ui_lines": 19,
+        "procedure_count": 6,
+        "rule_procedures": [
+          "Factorial",
+          "FactorialR",
+          "Regress"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMathTrig",
+        "source_file": "modMathTrig.bas",
+        "module_type": "standard",
+        "line_count": 104,
+        "business_rule_lines": 41,
+        "ui_lines": 63,
+        "procedure_count": 24,
+        "rule_procedures": [
+          "ArcCos",
+          "ArcSin",
+          "ATan2"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modMathXYZ",
+        "source_file": "modMathXYZ.bas",
+        "module_type": "standard",
+        "line_count": 80,
+        "business_rule_lines": 66,
+        "ui_lines": 14,
+        "procedure_count": 8,
+        "rule_procedures": [
+          "DegToDMS",
+          "DegToDMSStr",
+          "DMSStrToDeg",
+          "GreatArcDistance",
+          "LatLongToXYZ",
+          "XYZToLatLong"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modOutlook",
+        "source_file": "modOutlook.bas",
+        "module_type": "standard",
+        "line_count": 139,
+        "business_rule_lines": 139,
+        "ui_lines": 0,
+        "procedure_count": 3,
+        "rule_procedures": [
+          "ImportContactsFromOutlook",
+          "ImportCalendarFromOutlook",
+          "PushAppointments"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "modString",
+        "source_file": "modString.bas",
+        "module_type": "standard",
+        "line_count": 454,
+        "business_rule_lines": 424,
+        "ui_lines": 30,
+        "procedure_count": 23,
+        "rule_procedures": [
+          "ParseCSZ",
+          "ParseName",
+          "Proper",
+          "ProperEx",
+          "StrToHex",
+          "CountCSVWords",
+          "CountWords",
+          "CutFirstWord",
+          "CutLastWord",
+          "ReplaceStr",
+          "GetCSVWord",
+          "GetWord",
+          "Like2",
+          "LPad",
+          "ParseItemsToArray",
+          "RPad",
+          "ParseArticle"
+        ],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Report_001_Organization_Logo_srp",
+        "source_file": "Report_001_Organization_Logo_srp.cls",
+        "module_type": "form",
+        "line_count": 0,
+        "business_rule_lines": 0,
+        "ui_lines": 0,
+        "procedure_count": 0,
+        "rule_procedures": [],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Report_099_Object_Listing_Report_rpt",
+        "source_file": "Report_099_Object_Listing_Report_rpt.cls",
+        "module_type": "form",
+        "line_count": 269,
+        "business_rule_lines": 199,
+        "ui_lines": 70,
+        "procedure_count": 9,
+        "rule_procedures": [
+          "GetObjectDescription",
+          "GetObjectTypeName",
+          "GetProcedureList",
+          "GetReportSource",
+          "ReplaceStr"
+        ],
+        "event_procedures": [
+          "Report_Open",
+          "secDetail_Format"
+        ]
+      },
+      {
+        "module_name": "Report_803_Object_Calendar_List_rpt",
+        "source_file": "Report_803_Object_Calendar_List_rpt.cls",
+        "module_type": "form",
+        "line_count": 130,
+        "business_rule_lines": 55,
+        "ui_lines": 54,
+        "procedure_count": 8,
+        "rule_procedures": [
+          "Report_Page",
+          "ReplaceStr"
+        ],
+        "event_procedures": [
+          "Report_Activate",
+          "Report_NoData",
+          "Report_Close",
+          "Report_Open"
+        ]
+      },
+      {
+        "module_name": "Report_803a_Calendar_List_srp",
+        "source_file": "Report_803a_Calendar_List_srp.cls",
+        "module_type": "form",
+        "line_count": 0,
+        "business_rule_lines": 0,
+        "ui_lines": 0,
+        "procedure_count": 0,
+        "rule_procedures": [],
+        "event_procedures": []
+      },
+      {
+        "module_name": "Report_804_Weekly_Report_rpt",
+        "source_file": "Report_804_Weekly_Report_rpt.cls",
+        "module_type": "form",
+        "line_count": 35,
+        "business_rule_lines": 14,
+        "ui_lines": 21,
+        "procedure_count": 4,
+        "rule_procedures": [
+          "YearStart"
+        ],
+        "event_procedures": [
+          "secDetail_Format",
+          "secPageHeader_Format"
+        ]
+      },
+      {
+        "module_name": "Report_805_Timeline_Report_rpt",
+        "source_file": "Report_805_Timeline_Report_rpt.cls",
+        "module_type": "form",
+        "line_count": 187,
+        "business_rule_lines": 25,
+        "ui_lines": 158,
+        "procedure_count": 6,
+        "rule_procedures": [
+          "ReplaceStr"
+        ],
+        "event_procedures": [
+          "Report_Activate",
+          "Report_NoData",
+          "secDetail_Format"
+        ]
+      },
+      {
+        "module_name": "Report_950_Leszynski_Conventions_rpt",
+        "source_file": "Report_950_Leszynski_Conventions_rpt.cls",
+        "module_type": "form",
+        "line_count": 16,
+        "business_rule_lines": 0,
+        "ui_lines": 16,
+        "procedure_count": 3,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Report_Close",
+          "secDetail_Format"
+        ]
+      },
+      {
+        "module_name": "Report_980_Data_Dictionary_rpt",
+        "source_file": "Report_980_Data_Dictionary_rpt.cls",
+        "module_type": "form",
+        "line_count": 93,
+        "business_rule_lines": 77,
+        "ui_lines": 16,
+        "procedure_count": 4,
+        "rule_procedures": [
+          "FormatName",
+          "ReplaceStr",
+          "GetObjectDescription"
+        ],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 13,
+    "report_count": 8,
+    "query_business_rule_hits": 27,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "351cf9f5-1dfa-4108-8446-21b84d2bd58b",
+    "path": "agency_osdh/Employee_Directory.accdb",
+    "agency": "agency_osdh",
+    "file_name": "Employee_Directory.accdb",
+    "size_kb": 464,
+    "last_activity": "2026-11-30",
+    "users_90d": 25,
+    "usage_source": "audit_log",
+    "sha256": "7d0212efb4506eea92ee7d5aa6b1d1a70436b38d3929d15ebfb9098772d06f5b",
+    "recommendation": "Replace",
+    "confidence": "high",
+    "score": 1,
+    "score_breakdown": {
+      "Users (90 days)": 1
+    },
+    "reasons": [
+      "25 users in 90 days (+1 pts).",
+      "Structure matches Statewide HR system (replace with the system OMES runs) (columns: EmployeeID, HireDate, PositionID, SupervisorID, DepartmentID, PayGrade)."
+    ],
+    "role": "standalone",
+    "owner_decision": "Pending",
+    "final_outcome": "Replace",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 3,
+    "linked_tables": 0,
+    "rows": 274,
+    "relationships": 2,
+    "migration_issues": [],
+    "vba_lines": 0,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 0,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": []
+  },
+  {
+    "file_id": "3ef90268-72ad-4266-8e8b-8c2597a0bcd1",
+    "path": "agency_osdh/Inspections_BE.accdb",
+    "agency": "agency_osdh",
+    "file_name": "Inspections_BE.accdb",
+    "size_kb": 736,
+    "last_activity": "2026-11-30",
+    "users_90d": 18,
+    "usage_source": "audit_log",
+    "sha256": "1ecbf51655a960369179c053d69e0b7d23fee16e693bd22ef247952fefc85a2c",
+    "recommendation": "Move data",
+    "confidence": "high",
+    "score": 1,
+    "score_breakdown": {
+      "Users (90 days)": 1
+    },
+    "reasons": [
+      "18 users in 90 days (+1 pts).",
+      "Back end used by: Inspections_FE.accdb."
+    ],
+    "role": "back end",
+    "owner_decision": "Pending",
+    "final_outcome": "Move data",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 4,
+    "linked_tables": 0,
+    "rows": 2938,
+    "relationships": 3,
+    "migration_issues": [],
+    "vba_lines": 0,
+    "business_rule_lines": 0,
+    "external_calls": [],
+    "vba_summary": "No VBA code found.",
+    "vba_complexity": "None",
+    "vba_modules": [],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 0,
+    "report_count": 0,
+    "query_business_rule_hits": 0,
+    "linked_to": [],
+    "used_by": [
+      "Inspections_FE.accdb"
+    ]
+  },
+  {
+    "file_id": "0144d5d4-3db6-4be9-b98d-985c076f2c09",
+    "path": "agency_osdh/Inspections_FE.accdb",
+    "agency": "agency_osdh",
+    "file_name": "Inspections_FE.accdb",
+    "size_kb": 380,
+    "last_activity": "2026-11-30",
+    "users_90d": 18,
+    "usage_source": "audit_log",
+    "sha256": "12dc82b363a7aa27edfa0c5cfb61148adf251030439c26113efc362a19fe0477",
+    "recommendation": "Human review",
+    "confidence": "medium",
+    "score": 5,
+    "score_breakdown": {
+      "VBA volume": 2,
+      "Business rules in code": 1,
+      "Users (90 days)": 1,
+      "Forms": 1
+    },
+    "reasons": [
+      "559 lines of VBA (+2 pts).",
+      "~13 lines hold business logic (+1 pts).",
+      "18 users in 90 days (+1 pts).",
+      "5 form module(s) (+1 pts).",
+      "Score 5 falls between Move data (\u22644) and Rebuild (\u22659).",
+      "Front end with linked tables: screens become an Amplify web app when the back end moves to Aurora PostgreSQL."
+    ],
+    "role": "front end",
+    "owner_decision": "Pending",
+    "final_outcome": "Human review",
+    "review_status": "pending",
+    "classification_version": "1.1.0",
+    "config_hash": "1534c4602b2f4ff2",
+    "classified_at": "2026-11-30T19:04:15.536584+00:00",
+    "tables": 1,
+    "linked_tables": 4,
+    "rows": 2,
+    "relationships": 0,
+    "migration_issues": [],
+    "vba_lines": 559,
+    "business_rule_lines": 13,
+    "external_calls": [],
+    "vba_summary": "6 modules, 559 lines of code. 5 form module(s). About 13 lines hold business logic (RelinkBackEnd). About 546 lines handle forms and navigation. 2 query-embedded business rule pattern(s) (IIF/DLookup/complex WHERE). Policy/threshold keywords: score.",
+    "vba_complexity": "Low",
+    "vba_modules": [
+      {
+        "module_name": "Form_frmFacility",
+        "source_file": "Form_frmFacility.cls",
+        "module_type": "form",
+        "line_count": 155,
+        "business_rule_lines": 0,
+        "ui_lines": 155,
+        "procedure_count": 39,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "Form_Current",
+          "Form_BeforeUpdate",
+          "cmdSave_Click",
+          "cmdNew_Click",
+          "cmdNext_Click",
+          "cmdPrevious_Click",
+          "cmdPrint_Click",
+          "cmdClose_Click",
+          "txtFacilityName_GotFocus",
+          "txtFacilityName_LostFocus",
+          "txtFacilityName_AfterUpdate",
+          "txtFacilityType_GotFocus",
+          "txtFacilityType_LostFocus",
+          "txtFacilityType_AfterUpdate",
+          "txtAddress_GotFocus",
+          "txtAddress_LostFocus",
+          "txtAddress_AfterUpdate",
+          "txtCity_GotFocus",
+          "txtCity_LostFocus",
+          "txtCity_AfterUpdate",
+          "txtCounty_GotFocus",
+          "txtCounty_LostFocus",
+          "txtCounty_AfterUpdate",
+          "txtOwner_GotFocus",
+          "txtOwner_LostFocus",
+          "txtOwner_AfterUpdate",
+          "txtPhone_GotFocus",
+          "txtPhone_LostFocus",
+          "txtPhone_AfterUpdate",
+          "txtEmail_GotFocus",
+          "txtEmail_LostFocus",
+          "txtEmail_AfterUpdate",
+          "txtPermitNumber_GotFocus",
+          "txtPermitNumber_LostFocus",
+          "txtPermitNumber_AfterUpdate",
+          "txtPermitExpires_GotFocus",
+          "txtPermitExpires_LostFocus",
+          "txtPermitExpires_AfterUpdate"
+        ]
+      },
+      {
+        "module_name": "Form_frmInspection",
+        "source_file": "Form_frmInspection.cls",
+        "module_type": "form",
+        "line_count": 155,
+        "business_rule_lines": 0,
+        "ui_lines": 155,
+        "procedure_count": 39,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "Form_Current",
+          "Form_BeforeUpdate",
+          "cmdSave_Click",
+          "cmdNew_Click",
+          "cmdNext_Click",
+          "cmdPrevious_Click",
+          "cmdPrint_Click",
+          "cmdClose_Click",
+          "txtInspectionDate_GotFocus",
+          "txtInspectionDate_LostFocus",
+          "txtInspectionDate_AfterUpdate",
+          "txtResult_GotFocus",
+          "txtResult_LostFocus",
+          "txtResult_AfterUpdate",
+          "txtScore_GotFocus",
+          "txtScore_LostFocus",
+          "txtScore_AfterUpdate",
+          "txtNotes_GotFocus",
+          "txtNotes_LostFocus",
+          "txtNotes_AfterUpdate",
+          "txtFacilityName_GotFocus",
+          "txtFacilityName_LostFocus",
+          "txtFacilityName_AfterUpdate",
+          "txtInspectorName_GotFocus",
+          "txtInspectorName_LostFocus",
+          "txtInspectorName_AfterUpdate",
+          "txtFollowUpDate_GotFocus",
+          "txtFollowUpDate_LostFocus",
+          "txtFollowUpDate_AfterUpdate",
+          "txtRegion_GotFocus",
+          "txtRegion_LostFocus",
+          "txtRegion_AfterUpdate",
+          "txtPermit_GotFocus",
+          "txtPermit_LostFocus",
+          "txtPermit_AfterUpdate",
+          "txtContact_GotFocus",
+          "txtContact_LostFocus",
+          "txtContact_AfterUpdate"
+        ]
+      },
+      {
+        "module_name": "Form_frmInspectorSchedule",
+        "source_file": "Form_frmInspectorSchedule.cls",
+        "module_type": "form",
+        "line_count": 107,
+        "business_rule_lines": 0,
+        "ui_lines": 107,
+        "procedure_count": 27,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "Form_Current",
+          "Form_BeforeUpdate",
+          "cmdSave_Click",
+          "cmdNew_Click",
+          "cmdNext_Click",
+          "cmdPrevious_Click",
+          "cmdPrint_Click",
+          "cmdClose_Click",
+          "txtInspectorName_GotFocus",
+          "txtInspectorName_LostFocus",
+          "txtInspectorName_AfterUpdate",
+          "txtRegion_GotFocus",
+          "txtRegion_LostFocus",
+          "txtRegion_AfterUpdate",
+          "txtWeekOf_GotFocus",
+          "txtWeekOf_LostFocus",
+          "txtWeekOf_AfterUpdate",
+          "txtPhone_GotFocus",
+          "txtPhone_LostFocus",
+          "txtPhone_AfterUpdate",
+          "txtSupervisor_GotFocus",
+          "txtSupervisor_LostFocus",
+          "txtSupervisor_AfterUpdate",
+          "txtVehicle_GotFocus",
+          "txtVehicle_LostFocus",
+          "txtVehicle_AfterUpdate"
+        ]
+      },
+      {
+        "module_name": "Form_frmMain",
+        "source_file": "Form_frmMain.cls",
+        "module_type": "form",
+        "line_count": 22,
+        "business_rule_lines": 0,
+        "ui_lines": 22,
+        "procedure_count": 7,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "cmdInspections_Click",
+          "cmdFacilities_Click",
+          "cmdViolations_Click",
+          "cmdSchedule_Click",
+          "cmdReports_Click",
+          "cmdExit_Click"
+        ]
+      },
+      {
+        "module_name": "Form_frmViolations",
+        "source_file": "Form_frmViolations.cls",
+        "module_type": "form",
+        "line_count": 107,
+        "business_rule_lines": 0,
+        "ui_lines": 107,
+        "procedure_count": 27,
+        "rule_procedures": [],
+        "event_procedures": [
+          "Form_Load",
+          "Form_Current",
+          "Form_BeforeUpdate",
+          "cmdSave_Click",
+          "cmdNew_Click",
+          "cmdNext_Click",
+          "cmdPrevious_Click",
+          "cmdPrint_Click",
+          "cmdClose_Click",
+          "txtCode_GotFocus",
+          "txtCode_LostFocus",
+          "txtCode_AfterUpdate",
+          "txtDescription_GotFocus",
+          "txtDescription_LostFocus",
+          "txtDescription_AfterUpdate",
+          "txtCritical_GotFocus",
+          "txtCritical_LostFocus",
+          "txtCritical_AfterUpdate",
+          "txtCorrectedOnSite_GotFocus",
+          "txtCorrectedOnSite_LostFocus",
+          "txtCorrectedOnSite_AfterUpdate",
+          "txtInspectorNote_GotFocus",
+          "txtInspectorNote_LostFocus",
+          "txtInspectorNote_AfterUpdate",
+          "txtPhoto_GotFocus",
+          "txtPhoto_LostFocus",
+          "txtPhoto_AfterUpdate"
+        ]
+      },
+      {
+        "module_name": "modStartup",
+        "source_file": "modStartup.bas",
+        "module_type": "standard",
+        "line_count": 13,
+        "business_rule_lines": 13,
+        "ui_lines": 0,
+        "procedure_count": 1,
+        "rule_procedures": [
+          "RelinkBackEnd"
+        ],
+        "event_procedures": []
+      }
+    ],
+    "analysis_source": "heuristic",
+    "macro_count": 0,
+    "form_count": 5,
+    "report_count": 0,
+    "query_business_rule_hits": 2,
+    "linked_to": [
+      "Inspections_BE.accdb"
+    ],
+    "used_by": []
+  }
+]
